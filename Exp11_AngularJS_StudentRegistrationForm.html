@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head>
+  <title>Student Registration Form</title>
+  <!-- AngularJS CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    .box {
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body ng-controller="formCtrl">
+
+<div class="box">
+  <h2>Student Registration</h2>
+
+  <!-- FORM INPUTS -->
+  <label>Name:</label>
+  <input type="text" ng-model="student.name"><br><br>
+
+  <label>Email:</label>
+  <input type="email" ng-model="student.email"><br><br>
+
+  <label>Course:</label>
+  <input type="text" ng-model="student.course"><br><br>
+
+  <button ng-click="reset()">Reset</button>
+
+  <hr>
+
+  <!-- DISPLAY ENTERED DATA -->
+  <h3>Entered Data</h3>
+  <p><b>Name:</b> {{student.name}}</p>
+  <p><b>Email:</b> {{student.email}}</p>
+  <p><b>Course:</b> {{student.course}}</p>
+</div>
+
+<!-- ANGULARJS SCRIPT -->
+<script>
+  var app = angular.module("studentApp", []);
+  app.controller("formCtrl", function($scope) {
+    // default object
+    $scope.student = {
+      name: "",
+      email: "",
+      course: ""
+    };
+    // reset function
+    $scope.reset = function() {
+      $scope.student = {
+        name: "",
+        email: "",
+        course: ""
+      };
+    };
+  });
+</script>
+
+</body>
+</html>

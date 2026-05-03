@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html ng-app="listApp">
+<head>
+  <title>AngularJS Dynamic List</title>
+  <!-- AngularJS CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    .box {
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body ng-controller="listCtrl">
+
+<div class="box">
+  <h2>Student List</h2>
+
+  <!-- INPUT + ADD BUTTON -->
+  <input type="text" ng-model="newStudent" placeholder="Enter name">
+  <button ng-click="addStudent()">Add</button>
+
+  <hr>
+
+  <!-- DYNAMIC LIST -->
+  <ul>
+    <li ng-repeat="student in students">
+      {{student}}
+      <button ng-click="removeStudent($index)">Delete</button>
+    </li>
+  </ul>
+</div>
+
+<!-- ANGULARJS SCRIPT -->
+<script>
+  var app = angular.module("listApp", []);
+  app.controller("listCtrl", function($scope) {
+    // ARRAY (initial data)
+    $scope.students = ["Rahul", "Anjali", "Kiran"];
+
+    // ADD FUNCTION
+    $scope.addStudent = function() {
+      if ($scope.newStudent) {
+        $scope.students.push($scope.newStudent);
+        $scope.newStudent = "";
+      }
+    };
+
+    // REMOVE FUNCTION
+    $scope.removeStudent = function(index) {
+      $scope.students.splice(index, 1);
+    };
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html ng-app="loginApp">
+<head>
+  <title>Login Form Validation</title>
+  <!-- AngularJS CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    .box {
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+    }
+    .error {
+      color: red;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body ng-controller="loginCtrl">
+
+<div class="box">
+  <h2>Login Form</h2>
+
+  <!-- FORM -->
+  <form name="loginForm" novalidate>
+
+    <!-- USERNAME -->
+    <label>Username:</label>
+    <input type="text"
+           name="username"
+           ng-model="user.username"
+           required>
+    <div class="error" ng-show="loginForm.username.$touched && loginForm.username.$invalid">
+      Username is required
+    </div>
+    <br><br>
+
+    <!-- PASSWORD -->
+    <label>Password:</label>
+    <input type="password"
+           name="password"
+           ng-model="user.password"
+           required
+           ng-minlength="4">
+    <div class="error" ng-show="loginForm.password.$touched && loginForm.password.$error.required">
+      Password is required
+    </div>
+    <div class="error" ng-show="loginForm.password.$error.minlength">
+      Password must be at least 4 characters
+    </div>
+    <br><br>
+
+    <!-- BUTTON -->
+    <button type="submit" ng-disabled="loginForm.$invalid">Login</button>
+  </form>
+</div>
+
+<!-- ANGULARJS SCRIPT -->
+<script>
+  var app = angular.module("loginApp", []);
+  app.controller("loginCtrl", function($scope) {
+    $scope.user = {
+      username: "",
+      password: ""
+    };
+  });
+</script>
+
+</body>
+</html>
